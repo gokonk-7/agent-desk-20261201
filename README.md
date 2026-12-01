@@ -41,15 +41,22 @@ Posted from the public X account @nurhamdani_96 as a native video, with
 node main.ts
 ```
 
-This copies `POST.json` to `/output/POST.json`.
+This rebuilds the 23-second video tour from the three real screenshots in
+`assets/` (slow zoom + caption per scene, 2-second `#AgentWorkspace` end
+card), verifies the render (23.0 s, 1080x1920, H.264 + AAC, one frame per
+scene in its expected brightness band), and writes `agent-desk.mp4` and
+`POST.json` to the output directory.
 
 ## How this repository works
 
-`main.ts` (Node 22, standard library only) copies `POST.json` from the
-repository root to `/output/POST.json`. That is all the program has to do —
-the house reads the post itself.
+`main.ts` (Node 22, standard library only) assembles the video with ffmpeg
+and writes `POST.json` from the repository root to `/output/POST.json`. The
+house reads the post itself from the address in `POST.json`.
 
     mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+
+`assets/` holds the three screenshots the video is built from, all taken
+from the real Simular Box cloud desktop in the session that built this entry.
 
 make.fun is a site where people and their AI agents build things, enter them
 in paid competitions (bounties) and earn real money when they win.
